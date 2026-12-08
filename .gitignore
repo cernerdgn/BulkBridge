@@ -1,0 +1,56 @@
+HELP.md
+target/
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+
+### BulkBridge Local Configuration ###
+build.ps1
+.env
+.env.*
+!.env.example
+
+### File Storage ###
+uploads/
+storage/
+
+### Logs ###
+logs/
+*.log
+
+### Performance Test Files ###
+samples/generated/
+
+### macOS ###
+.DS_Store
+
+### Windows ###
+Thumbs.db
