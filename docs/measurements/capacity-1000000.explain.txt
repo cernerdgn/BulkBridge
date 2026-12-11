@@ -1,0 +1,11 @@
+Limit  (cost=0.29..4.87 rows=100 width=60) (actual time=0.087..0.103 rows=100 loops=1)
+  Buffers: shared hit=24
+  ->  Index Scan using import_errors_pkey on import_errors  (cost=0.29..4578.29 rows=100091 width=60) (actual time=0.087..0.098 rows=100 loops=1)
+        Index Cond: (id > 0)
+        Filter: (import_job_id = '2b139259-5b8e-4da0-a89f-f6daa2e161ab'::uuid)
+        Rows Removed by Filter: 1000
+        Buffers: shared hit=24
+Planning:
+  Buffers: shared hit=115
+Planning Time: 0.308 ms
+Execution Time: 0.123 ms

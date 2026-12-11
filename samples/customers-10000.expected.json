@@ -1,0 +1,11 @@
+{
+  "rows": 10000,
+  "success": 9000,
+  "error": 500,
+  "duplicate": 500,
+  "seed_offset": 0,
+  "prefix": "SAMPLE",
+  "file_bytes": 960792,
+  "sha256": "d640d4daae388dfb97d81c749700aeedfb748d93b8321f0038e32de40a4a0379",
+  "note": "Expected for an empty database or a non-overlapping seed/prefix. All data is synthetic."
+}

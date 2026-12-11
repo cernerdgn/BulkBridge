@@ -1,0 +1,47 @@
+name: bulkbridge
+
+services:
+  app:
+    build: .
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:?Set DB_NAME in .env}
+      DB_USER: ${DB_USER:?Set DB_USER in .env}
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      AUTH_USER: ${AUTH_USER:-admin}
+      AUTH_PASSWORD: ${AUTH_PASSWORD:?Set AUTH_PASSWORD in .env}
+      IMPORT_STORAGE_DIR: /app/storage
+      IMPORT_CHUNK_SIZE: ${IMPORT_CHUNK_SIZE:-1000}
+      IMPORT_CORE_POOL_SIZE: ${IMPORT_CORE_POOL_SIZE:-2}
+      IMPORT_MAX_POOL_SIZE: ${IMPORT_MAX_POOL_SIZE:-4}
+      IMPORT_QUEUE_CAPACITY: ${IMPORT_QUEUE_CAPACITY:-10}
+      DB_POOL_SIZE: ${DB_POOL_SIZE:-10}
+    ports:
+      - "127.0.0.1:${APP_PORT:-8080}:8080"
+    volumes:
+      - import_storage:/app/storage
+    depends_on:
+      postgres:
+        condition: service_healthy
+    mem_limit: 1g
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${DB_NAME:?Set DB_NAME in .env}
+      POSTGRES_USER: ${DB_USER:?Set DB_USER in .env}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:${DB_PORT:-5433}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+volumes:
+  postgres_data:
+  import_storage:

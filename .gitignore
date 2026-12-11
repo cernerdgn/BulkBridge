@@ -39,11 +39,11 @@ build.ps1
 !.env.example
 
 ### File Storage ###
-uploads/
-storage/
+/uploads/
+/storage/
 
 ### Logs ###
-logs/
+/logs/
 *.log
 
 ### Performance Test Files ###
@@ -51,6 +51,9 @@ samples/generated/
 
 ### macOS ###
 .DS_Store
+frontend/node_modules/
+frontend/dist/
+frontend/test-results/
 
 ### Windows ###
 Thumbs.db

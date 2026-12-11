@@ -1,0 +1,45 @@
+{
+  "measured_at": "2026-12-11T12:50:33.924609+03:00",
+  "file": "samples/generated/customers-1000000.csv",
+  "file_bytes": 103972292,
+  "sha256": "9e8198c600efec955f9bc35ccc23aeda044ae6a4411925a7aa4326c49f4a1dff",
+  "job_id": "2b139259-5b8e-4da0-a89f-f6daa2e161ab",
+  "status": "PARTIALLY_COMPLETED",
+  "counts": {
+    "rows": 1000000,
+    "success": 900000,
+    "error": 50000,
+    "duplicate": 50000
+  },
+  "database_counts": {
+    "customers": 900000,
+    "validation_errors": 50000,
+    "duplicates": 50000
+  },
+  "export_lines_including_header": 100001,
+  "upload_seconds": 0.887,
+  "wall_seconds_including_upload_and_polling": 27.797,
+  "processing_seconds": 26.414,
+  "records_per_second": 37858.71,
+  "heap": {
+    "baseline_used_bytes": 65665024,
+    "collector": "Serial",
+    "sampled_peak_used_bytes": 72299520,
+    "sampled_peak_committed_bytes": 129892352,
+    "sample_count": 41,
+    "sample_delay_seconds": 0.5,
+    "method": "jcmd 1 GC.heap_info inside app container; no forced GC; sampled peak, not exact peak",
+    "sampling_errors": []
+  },
+  "host": "macOS-26.2-arm64-arm-64bit",
+  "docker_cpu_and_memory_bytes": "10 8218034176",
+  "java_flags": "1:\n-XX:CICompilerCount=4 -XX:InitialHeapSize=134217728 -XX:MaxHeapSize=536870912 -XX:MaxNewSize=178913280 -XX:MinHeapDeltaBytes=196608 -XX:MinHeapSize=134217728 -XX:NewSize=44695552 -XX:NonNMethodCodeHeapSize=5839564 -XX:NonProfiledCodeHeapSize=122909338 -XX:OldSize=89522176 -XX:ProfiledCodeHeapSize=122909338 -XX:ReservedCodeCacheSize=251658240 -XX:+SegmentedCodeCache -XX:SoftMaxHeapSize=536870912 -XX:+UseCompressedOops -XX:+UseSerialGC",
+  "settings": {
+    "chunk_size": 1000,
+    "core_workers": 2,
+    "max_workers": 4,
+    "queue_capacity": 10,
+    "hikari_pool": 10,
+    "concurrent_files_in_this_run": 1
+  }
+}
