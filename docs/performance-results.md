@@ -33,4 +33,16 @@ ANALYZE sonrası hata export sorgusuna EXPLAIN (ANALYZE, BUFFERS) uygulandı. 1 
 - [10.000 kayıt SQL planı](measurements/functional-10000.explain.txt)
 - [1 milyon kayıt SQL planı](measurements/capacity-1000000.explain.txt)
 
-Tekrarlama komutları README’dedir. Yeni ölçümde farklı seed/prefix kullanın; mevcut veriyi silmek gerekmez.
+## Testi tekrarlama
+
+Python 3.9+ ve çalışan Docker Compose uygulaması gerekir. Proje kökünde:
+
+```sh
+python3 scripts/generate_csv.py --rows 1000000 --offset 20000000 --prefix CAPACITY-NEW --output samples/generated/capacity-new.csv
+python3 scripts/capacity_test.py samples/generated/capacity-new.csv --output docs/measurements/my-capacity-run.json
+```
+
+Test gerçek API üzerinden sentetik kayıt yükler, JVM heap'ini örnekler ve sayaçları
+PostgreSQL ile doğrular. Başarı beklentileri çakışmayan müşteri kayıtları içindir;
+her yeni ölçümde kullanılmamış `--offset` ve `--prefix` değerleri seçin.
+Büyük CSV dosyaları Git dışında tutulur. Mevcut veriyi silmek gerekmez.

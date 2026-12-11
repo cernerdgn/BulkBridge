@@ -17,7 +17,6 @@ import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVParser;
 import org.apache.commons.csv.CSVRecord;
 
-/** One instance per file; the caller must close it with try-with-resources. */
 public final class CsvReader implements AutoCloseable {
 
     public static final List<String> HEADERS =
@@ -43,7 +42,6 @@ public final class CsvReader implements AutoCloseable {
         BufferedReader source = Files.newBufferedReader(path, StandardCharsets.UTF_8);
         CSVParser openedParser = null;
         try {
-            // A UTF-8 BOM is allowed only at the beginning of the file.
             source.mark(1);
             if (source.read() != '\uFEFF') {
                 source.reset();
@@ -62,7 +60,6 @@ public final class CsvReader implements AutoCloseable {
                 throw new IOException("CSV header must match the expected eight columns in order");
             }
         } catch (IOException | IllegalArgumentException | UncheckedIOException exception) {
-            // Parser messages can contain customer data; expose only a fixed message.
             try {
                 if (openedParser != null) {
                     openedParser.close();
@@ -79,7 +76,6 @@ public final class CsvReader implements AutoCloseable {
         records = parser.iterator();
     }
 
-    /** Returns null at EOF. Row numbers count logical CSV records, including the header. */
     public CsvRow readNext() throws IOException {
         CSVRecord record;
         try {
@@ -88,7 +84,6 @@ public final class CsvReader implements AutoCloseable {
             }
             record = records.next();
         } catch (UncheckedIOException exception) {
-            // Broken quoting/encoding means subsequent record boundaries are unreliable.
             throw new IOException(
                     "CSV structure or encoding is invalid, or the input could not be read");
         }
@@ -117,14 +112,12 @@ public final class CsvReader implements AutoCloseable {
         parser.close();
     }
 
-    /** A column-count error is recoverable; the next logical record can still be read. */
     public record CsvRow(long rowNumber, CustomerCsvRecord customer, ValidationError error) {
         public boolean isValid() {
             return error == null;
         }
     }
 
-    /** Bound each logical CSV record before Commons CSV can allocate an oversized field. */
     private static final class RecordLimitReader extends FilterReader {
         private final int limit;
         private int count;

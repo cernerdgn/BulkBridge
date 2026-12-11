@@ -145,8 +145,6 @@ class ImportApiIT {
         assertEquals(1001, exported.body().lines().count());
         assertFalse(exported.body().contains("example.com"));
         assertTrue(exported.headers().firstValue("Content-Disposition").orElseThrow().contains(id));
-
-        // Reupload proves cross-file duplicates are counted without exists-per-row queries.
         String repeatId =
                 json.readTree(upload("repeat.csv", csv.toString(), true).body()).get("id").asText();
         assertCounts(awaitJob(repeatId), 10_000, 0, 500, 9500);

@@ -152,8 +152,6 @@ class ImportPersistenceIT {
                                             status -> {
                                                 writeChunk(job.getId());
                                                 entityManager.flush();
-                                                // A real database constraint failure after both JPA
-                                                // and JDBC have written.
                                                 jdbc.update(
                                                         "UPDATE import_jobs SET processed_count = 99 WHERE id = ?",
                                                         job.getId());
@@ -195,7 +193,6 @@ class ImportPersistenceIT {
     }
 
     private long countRows(String table, UUID jobId) {
-        // Table names are fixed test constants, never API input.
         return jdbc.queryForObject(
                 "SELECT count(*) FROM " + table + " WHERE import_job_id = ?", Long.class, jobId);
     }

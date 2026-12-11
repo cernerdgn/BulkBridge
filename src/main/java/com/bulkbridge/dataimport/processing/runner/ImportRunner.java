@@ -50,8 +50,6 @@ public class ImportRunner {
             lifecycle.complete(jobId);
             log.info("Import finished jobId={} processed={}", jobId, processed);
         } catch (Exception exception) {
-            // Database/parser exceptions may contain row values. Never log their message or stack
-            // trace.
             log.error(
                     "Import failed jobId={} category={}",
                     jobId,

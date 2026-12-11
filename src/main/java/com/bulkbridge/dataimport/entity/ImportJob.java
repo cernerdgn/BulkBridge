@@ -73,13 +73,10 @@ public class ImportJob {
         this.createdAt = Instant.now();
     }
 
-    /** Call inside the same transaction that writes this chunk's customers and errors. */
     public void addChunkCounts(long successes, long errors, long duplicates) {
         if (successes < 0 || errors < 0 || duplicates < 0) {
             throw new IllegalArgumentException("Chunk counts cannot be negative");
         }
-
-        // Calculate first so an overflow cannot leave the entity partially modified.
         long nextSuccess = Math.addExact(successCount, successes);
         long nextError = Math.addExact(errorCount, errors);
         long nextDuplicate = Math.addExact(duplicateCount, duplicates);

@@ -57,7 +57,6 @@ public class ImportService {
             Files.deleteIfExists(stored.path());
             throw exception;
         }
-        // execute returns only after commit. A worker can never observe an uncommitted job.
         try {
             executor.execute(() -> runner.run(job.getId(), stored.path()));
         } catch (TaskRejectedException exception) {

@@ -74,7 +74,6 @@ public class ChunkWriter {
         long invalidCount = failures.size();
         Map<String, String> inserted = insert(jobId, valid);
         long successCount = inserted.size();
-        // RETURNING identifies actual inserts, including conflicts on either unique key.
         for (CustomerCsvRecord row : valid) {
             if (Objects.equals(inserted.get(row.customerId()), row.nationalId())) {
                 inserted.remove(row.customerId());
@@ -90,7 +89,6 @@ public class ChunkWriter {
         }
         errors.saveAll(failures);
         job.addChunkCounts(successCount, invalidCount, valid.size() - successCount);
-        // Flush errors and counters before returning; any failure rolls back JDBC inserts too.
         jobs.flush();
     }
 
@@ -149,7 +147,6 @@ public class ChunkWriter {
                 violations.stream()
                         .map(error -> error.field() + ": " + error.message())
                         .collect(Collectors.joining("; "));
-        // Store one error record per invalid input record, regardless of violation count.
         return new ImportError(
                 jobId,
                 row,

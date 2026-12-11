@@ -55,7 +55,6 @@ public class ImportController {
             @RequestPart("file") MultipartFile file,
             @RequestHeader("X-Requested-With") String requestedWith)
             throws IOException {
-        // Cross-origin HTML forms cannot supply this header; CORS is not enabled.
         if (!"BulkBridge".equals(requestedWith))
             throw new IllegalArgumentException("Invalid upload header");
         var job = service.submit(file);

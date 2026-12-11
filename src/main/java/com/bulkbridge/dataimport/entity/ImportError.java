@@ -25,7 +25,6 @@ public class ImportError {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // Store just the job ID; the database foreign key enforces the relationship.
     @Column(name = "import_job_id", nullable = false)
     private UUID importJobId;
 
@@ -45,7 +44,6 @@ public class ImportError {
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
-    /** errorMessage must contain a fixed explanation, never raw customer data. */
     public ImportError(
             UUID importJobId,
             long rowNumber,

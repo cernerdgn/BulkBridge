@@ -1,6 +1,6 @@
 # BulkBridge — Son kapsam ve teslim kontrolü
 
-Hedef: 11 Aralık 2026 15.30; mülakat 18.20 (Europe/Istanbul).
+Hedef: Zorunlu gereksinimleri karşılayan, test edilmiş ve teslim edilebilir bir uygulama.
 Önceki çalışan validator, MessageCode ve enum'lar korundu. MSRS'den kurum kodu, bağlantı
 bilgisi veya gerçek veri kopyalanmadı. Proje mevcut repository üzerinde tamamlandı.
 
@@ -20,7 +20,7 @@ bilgisi veya gerçek veri kopyalanmadı. Proje mevcut repository üzerinde tamam
 - [x] 51 unit + 27 integration testi; gerçek HTTP/PostgreSQL doğrulaması.
 - [x] Depoda 10.000 kayıt örneği; 1 milyon kayıt generator ve gerçek kapasite testi.
 - [x] Süre, records/second ve JVM heap örneklemesi; DB sayaçları ve hata export'u doğrulaması.
-- [x] Gerçek EXPLAIN ANALYZE; README, mimari, API ve Türkçe mülakat notları.
+- [x] Gerçek EXPLAIN ANALYZE; README, mimari ve API dokümantasyonu.
 
 ## Ölçüm kanıtları
 

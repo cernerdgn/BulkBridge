@@ -63,7 +63,6 @@ public class FileStorageService {
                 }
             }
             try (CsvReader ignored = new CsvReader(file, properties.getMaxRecordChars())) {
-                // Header/content parsing validates the format; a client MIME type is not trusted.
             } catch (IOException invalid) {
                 throw new ApiException(HttpStatus.BAD_REQUEST, MessageCode.INVALID_FILE);
             }
