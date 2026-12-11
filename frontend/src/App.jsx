@@ -1,7 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Alert, App, Button, Card, Empty, Form, Input, Progress, Space, Spin, Table, Tag, Upload } from 'antd';
+import { Alert, App, Button, Card, Empty, Form, Input, Progress, Spin, Table, Tag, Upload } from 'antd';
 import { ArrowRightOutlined, CheckCircleOutlined, CloudUploadOutlined, DownloadOutlined,
-  FileTextOutlined, LogoutOutlined, ReloadOutlined } from '@ant-design/icons';
+  FileTextOutlined, LogoutOutlined, ReloadOutlined, AppstoreOutlined, HistoryOutlined,
+  SafetyCertificateOutlined, UserOutlined, LockOutlined, CopyOutlined, CloseCircleOutlined } from '@ant-design/icons';
 
 const labels = {
   PENDING: ['Bekliyor', 'gold'], PROCESSING: ['İşleniyor', 'blue'], COMPLETED: ['Tamamlandı', 'green'],
@@ -12,6 +13,7 @@ const date = (value) => value ? new Intl.DateTimeFormat('tr-TR', { day: '2-digit
   hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' }).format(new Date(value)) : '—';
 const active = (status) => status === 'PENDING' || status === 'PROCESSING';
 function Status({ value }) { const [label, color] = labels[value] ?? [value, 'default']; return <Tag color={color}>{label}</Tag>; }
+function Brand() { return <span className="brand"><span className="brand-mark" aria-hidden="true"><i/><i/><i/></span><span>BulkBridge<small>VERİ AKTARIM MERKEZİ</small></span></span>; }
 
 export default function Dashboard() {
   const { message } = App.useApp();
@@ -120,29 +122,69 @@ export default function Dashboard() {
       icon={<ArrowRightOutlined />} onClick={() => { setSelectedId(job.id); setSelected(job); }} /> }
   ];
 
-  return <div className="shell">
-    <header className="topbar"><div className="brand"><span className="brand-mark"><i/><i/><i/></span>BulkBridge<span className="brand-label">VERİ AKTARIMI</span></div>
-      {connected ? <Space size={16}><span className="connection"><i/> Canlı takip</span><span className="username">{user}</span>
-        <Button type="text" icon={<LogoutOutlined />} onClick={logout}>Çıkış</Button></Space> : <span className="topbar-note">Dosyadan sonuca, kontrollü aktarım.</span>}
-    </header>
-    <main>
-      <div className="page-heading"><div><p className="eyebrow">ÇALIŞMA ALANI</p><h1>Veri aktarım merkezi</h1>
-        <p className="intro">CSV dosyalarınızı yükleyin, ilerlemeyi izleyin ve sonuçları inceleyin.</p></div>
-        <div className="capacity-note"><CheckCircleOutlined/><span>Tek dosyada<strong>1 milyon kayda kadar</strong></span></div>
+  if (!connected) return <div className="login-shell">
+    <section className="login-story">
+      <Brand/>
+      <div className="login-story-content">
+        <p className="eyebrow">BÜYÜK DOSYALAR. NET SONUÇLAR.</p>
+        <h1>Veriniz hazır.<br/><span>Sıradaki adım<br/>BulkBridge.</span></h1>
+        <p className="login-intro">Müşteri dosyalarınızı aktarın. Her kaydın sonucunu tek bir çalışma alanından takip edin.</p>
+        <div className="flow-visual" aria-label="CSV dosyası yüklenir, kontrol edilir ve sonuçları raporlanır">
+          <div className="flow-file"><FileTextOutlined/><span>CSV</span><i/><i/><i/></div>
+          <div className="flow-connector"><span/><ArrowRightOutlined/></div>
+          <div className="flow-result"><CheckCircleOutlined/><span>Kontrol edildi</span><small>Her kayıt için bir sonuç</small></div>
+        </div>
+        <div className="login-features"><span><CloudUploadOutlined/> Dosyanı yükle</span><span><AppstoreOutlined/> Sonucu izle</span><span><DownloadOutlined/> Raporunu al</span></div>
       </div>
-
-      {!connected && <Card className="login-card"><div className="login-description"><h2>Çalışma alanına bağlanın</h2><p>Kullanıcı adı ve parolanızla işlemlerinize erişin.</p></div>
-        <Form form={form} layout="vertical" onFinish={login} initialValues={{ username: 'admin' }} className="login-form">
-          <Form.Item name="username" label="Kullanıcı adı" rules={[{ required: true, message: 'Kullanıcı adını girin.' }]}><Input autoComplete="username" /></Form.Item>
-          <Form.Item name="password" label="Parola" rules={[{ required: true, message: 'Parolanızı girin.' }]}><Input.Password autoComplete="current-password" /></Form.Item>
-          <Button htmlType="submit" type="primary" loading={connecting}>Bağlan <ArrowRightOutlined/></Button>
+      <p className="login-bottom">CSV’den veritabanına, adım adım.</p>
+    </section>
+    <section className="login-panel">
+      <div className="login-form-wrap">
+        <span className="login-lock"><LockOutlined/></span>
+        <p className="eyebrow">ÇALIŞMA ALANINIZ</p>
+        <h2>Tekrar hoş geldiniz.</h2>
+        <p className="login-description">Aktarımlarınıza devam etmek için oturum açın.</p>
+        <Form form={form} layout="vertical" onFinish={login} initialValues={{ username: 'admin' }} className="login-form" requiredMark={false}>
+          <Form.Item name="username" label="Kullanıcı adı" rules={[{ required: true, message: 'Kullanıcı adını girin.' }]}><Input size="large" prefix={<UserOutlined/>} autoComplete="username" /></Form.Item>
+          <Form.Item name="password" label="Parola" rules={[{ required: true, message: 'Parolanızı girin.' }]}><Input.Password size="large" prefix={<LockOutlined/>} autoComplete="current-password" placeholder="Parolanızı girin" /></Form.Item>
+          <Button htmlType="submit" type="primary" size="large" block loading={connecting}>Bağlan <ArrowRightOutlined/></Button>
         </Form>
-      </Card>}
+        <p className="login-help"><SafetyCertificateOutlined/> Giriş bilgileriniz bu tarayıcı oturumunda kullanılır.</p>
+      </div>
+      <span className="login-panel-footer">BulkBridge çalışma alanı</span>
+    </section>
+  </div>;
+
+  return <div className="shell">
+    <aside className="sidebar">
+      <Brand/>
+      <p className="nav-label">ÇALIŞMA ALANI</p>
+      <nav aria-label="Sayfa bölümleri">
+        <a href="#overview" className="nav-current"><AppstoreOutlined/> Genel bakış <span className="nav-dot"/></a>
+        <a href="#upload"><CloudUploadOutlined/> Dosya yükle</a>
+        <a href="#history"><HistoryOutlined/> Aktarım geçmişi</a>
+      </nav>
+      <div className="sidebar-guide"><span className="guide-icon"><FileTextOutlined/></span><h3>Bir dosya. Tüm sonuçlar.</h3><p>Geçerli kayıtlar aktarılır; hatalı ve mükerrer kayıtlar raporlanır.</p><a href="#upload">Yeni aktarım <ArrowRightOutlined/></a></div>
+      <div className="sidebar-bottom"><span className="avatar"><UserOutlined/></span><div><strong>{user}</strong><small>Çalışma alanı hesabı</small></div></div>
+    </aside>
+    <div className="main-shell">
+      <header className="topbar"><span className="breadcrumb">Çalışma alanı <span>/</span> <strong>Genel bakış</strong></span>
+        <div className="topbar-actions"><span className="connection"><i/> Canlı takip</span><Button type="text" icon={<LogoutOutlined/>} onClick={logout}>Çıkış</Button></div>
+      </header>
+      <main id="overview">
+      <div className="page-heading"><div><p className="eyebrow">AKTARIM KONTROL PANELİ</p><h1>Verinizin yolculuğu burada.</h1><p className="intro">Dosyanızı yükleyin, sonuçları görün, her kaydı takip edin.</p></div>
+        <a href="#upload" className="heading-action"><CloudUploadOutlined/> Yeni aktarım <ArrowRightOutlined/></a>
+      </div>
+      <div className="workflow-strip" aria-label="Aktarım adımları">
+        <div><span className="step-index">01</span><span><strong>Dosyanı yükle</strong><small>CSV dosyanızı seçin</small></span></div><ArrowRightOutlined/>
+        <div><span className="step-index">02</span><span><strong>İşlemi takip et</strong><small>Sonuçları canlı izleyin</small></span></div><ArrowRightOutlined/>
+        <div><span className="step-index">03</span><span><strong>Raporunu indir</strong><small>Hataları satır satır inceleyin</small></span></div>
+      </div>
 
       {loadError && <Alert type="error" showIcon message="İşlemler yenilenemedi" description={loadError} className="load-error" />}
 
       <div className="workspace-grid">
-        <Card className="upload-card" title={<span>Yeni aktarım <span className="section-number">01</span></span>}>
+        <Card id="upload" className="upload-card" title={<span><CloudUploadOutlined/> Yeni aktarım</span>} extra={<span className="format-pill">.CSV</span>}>
           <p className="section-copy">Müşteri kayıtlarını içeren CSV dosyanızı seçin.</p>
           <Upload.Dragger disabled={!connected || uploading} accept=".csv,text/csv" maxCount={1}
             fileList={file ? [{ uid: file.uid, name: file.name }] : []} onRemove={() => setFile(null)}
@@ -153,37 +195,38 @@ export default function Dashboard() {
             }}>
             <div className="upload-symbol"><CloudUploadOutlined/></div>
             <p className="upload-title">Dosyanızı buraya bırakın</p><p className="upload-description">veya seçmek için tıklayın</p>
-            <span className="upload-limit">CSV · UTF-8 · En fazla 250 MiB</span>
+            <span className="upload-limit">CSV / UTF-8 / En fazla 250 MiB</span>
           </Upload.Dragger>
           <Button type="primary" block size="large" loading={uploading} disabled={!connected || !file} onClick={upload} icon={<ArrowRightOutlined/>}>Aktarımı başlat</Button>
-          <p className="upload-footnote">Geçersiz ve mükerrer kayıtlar ayrı raporlanır.</p>
+          <p className="upload-footnote"><SafetyCertificateOutlined/> Dosya biçimi ve kayıtlar otomatik kontrol edilir.</p>
         </Card>
 
-        <Card className="progress-card" title={<span>İşlem özeti <span className="section-number">02</span></span>}
+        <Card className="progress-card" title={<span><AppstoreOutlined/> Seçili aktarım</span>}
           extra={selected && <Status value={selected.status} />}>
           {selected ? <>
             <div className="selected-file"><span className="file-icon large"><FileTextOutlined/></span><div><h2>{selected.fileName}</h2>
               <p>{date(selected.createdAt)} · {(selected.fileSize / 1024 / 1024).toFixed(2)} MiB</p></div></div>
             <div className="progress-caption"><span>{active(selected.status) && <Spin size="small"/>} {number(selected.processedCount)} kayıt işlendi</span>
               <strong>{selected.progressPercent == null ? (active(selected.status) ? 'İşlem sürüyor' : 'İşlem durdu') : `%${Math.round(selected.progressPercent)}`}</strong></div>
-            <Progress percent={selected.progressPercent ?? 0} showInfo={false} status={selected.status === 'FAILED' ? 'exception' : active(selected.status) ? 'active' : 'normal'} strokeColor="#167a6f" />
+            <Progress percent={selected.progressPercent ?? 0} showInfo={false} status={selected.status === 'FAILED' ? 'exception' : active(selected.status) ? 'active' : 'normal'} strokeColor={selected.status === 'FAILED' ? '#f18a8c' : '#b9ed83'} />
             <p className="progress-note">{selected.totalCount == null ? (active(selected.status)
               ? 'Toplam kayıt sayısı, dosya okuması tamamlandığında kesinleşir.'
               : 'Dosya tamamlanamadı; sayaçlar kaydedilen kayıtları gösterir.')
               : `${number(selected.totalCount)} kayıt değerlendirildi${selected.durationSeconds != null ? ` · ${selected.durationSeconds.toFixed(2)} saniye` : ''}.`}</p>
             <div className="count-grid">
-              <div><span><i className="dot green"/>Başarılı</span><strong className="success-text">{number(selected.successCount)}</strong></div>
-              <div><span><i className="dot red"/>Hatalı</span><strong>{number(selected.errorCount)}</strong></div>
-              <div><span><i className="dot amber"/>Mükerrer</span><strong>{number(selected.duplicateCount)}</strong></div>
+              <div className="count-success"><span><CheckCircleOutlined/>Başarılı</span><strong className="success-text">{number(selected.successCount)}</strong><small>Veritabanına eklendi</small></div>
+              <div className="count-error"><span><CloseCircleOutlined/>Hatalı</span><strong>{number(selected.errorCount)}</strong><small>Kontrolden geçemedi</small></div>
+              <div className="count-duplicate"><span><CopyOutlined/>Mükerrer</span><strong>{number(selected.duplicateCount)}</strong><small>Tekrar eklenmedi</small></div>
             </div>
             {selected.failureReason && <Alert type="error" showIcon description={selected.failureReason} />}
-            <div className="report-row"><p>Hatalı ve mükerrer kayıtları inceleyin.</p><Button icon={<DownloadOutlined/>} onClick={download} loading={downloading} disabled={active(selected.status)}>Hata raporu</Button></div>
+            <div className="report-row"><p>Sonuçları ayrıntılı inceleyin.</p><Button icon={<DownloadOutlined/>} onClick={download} loading={downloading} disabled={active(selected.status)}>Hata raporu</Button></div>
+            <p className="job-reference">İş numarası <span>{selected.id}</span></p>
           </> : <div className="summary-empty"><div className="empty-chart"><span/><span/><span/><span/></div><h3>İşlem sonuçları burada görünecek</h3>
             <p>Yeni bir dosya yükleyin veya geçmişten bir işlem seçin.</p></div>}
         </Card>
       </div>
 
-      <Card className="history-card" title={<span>Aktarım geçmişi <span className="history-count">{number(total)}</span></span>}
+      <Card id="history" className="history-card" title={<span><HistoryOutlined/> Aktarım geçmişi <span className="history-count">{number(total)}</span></span>}
         extra={<Button type="text" icon={<ReloadOutlined/>} onClick={refresh} disabled={!connected}>Yenile</Button>}>
         <Table rowKey="id" columns={columns} dataSource={jobs} scroll={{ x: 900 }}
           rowClassName={job => job.id === selectedId ? 'selected-row' : ''}
@@ -191,7 +234,8 @@ export default function Dashboard() {
             onChange: value => setPage(value - 1), showTotal: count => `${number(count)} işlem` }}
           locale={{ emptyText: <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description={connected ? 'Henüz dosya yüklenmedi.' : 'Aktarım geçmişini görmek için bağlanın.'} /> }} />
       </Card>
-      <footer><span>BulkBridge</span><span>Her kayıt sayılır. Her sonuç izlenebilir.</span></footer>
+      <footer><span>BulkBridge</span><span>Dosyadan sonuca. Her adım görünür.</span></footer>
     </main>
+    </div>
   </div>;
 }

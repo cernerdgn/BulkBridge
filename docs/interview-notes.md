@@ -447,3 +447,22 @@ dokümanlar, ölçüm sonuçları ve 10.000 satırlık sentetik örnek commit ka
 .env, target, node_modules, frontend/dist ve üretilen 1 milyon satırlık CSV dışlanır.
 .gitattributes örnek CSV'nin satır sonu dönüşümünü kapatır; böylece farklı makinelerde
 checkout sonrası expected.json içindeki SHA-256 ile dosya baytları eşleşir.
+
+## 21. Koyu frontend tasarımı ve sunum rehberi
+
+Kullanıcı tercihiyle App.jsx, main.jsx, styles.css ve index.html güncellendi.
+Ant Design darkAlgorithm ile grafit zemin ve yeşil vurgu kullanıldı. Giriş ekranı
+ayrı bir görünüm, çalışma alanı sol menü, aktarım adımları, dosya yükleme,
+seçili işin sonuç kartları ve geçmiş tablosu olarak düzenlendi. Menü aynı sayfadaki
+bölümlere gider; routing veya yeni state kütüphanesi eklenmedi. API akışı korundu.
+Seçili işin UUID'si sonuçların altında görünür; sayaçlar gerçek API yanıtından gelir.
+
+Doğrulama: npm run build ve Maven resources:resources başarılı. IntelliJ'de çalışan
+localhost:8080 üzerinde gerçek Chrome testi giriş, üç sentetik kayıt upload,
+1 başarı/1 hata/1 mükerrer, rapor indirme ve çıkış akışını doğruladı. Masaüstü ve
+390px mobil görünüm incelendi; giriş ve panelde sayfa yatay taşmıyor.
+Java backend değiştirilmedi. Üretim bundle büyüklüğü için Vite uyarısı devam ediyor;
+bu, build hatası değil. Yeni arayüz çıktısı target/classes/static içine kopyalandı.
+
+docs/BulkBridge-Mulakat-Notlari.docx yedi sayfadır. Altıncı sayfa sınıf/metot/dosya
+gösterim sırasını, yedinci sayfa App.jsx, main.jsx ve styles.css anlatımını içerir.
